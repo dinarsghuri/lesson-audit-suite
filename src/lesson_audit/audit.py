@@ -59,7 +59,7 @@ def _check_python_blocks(blocks: List[Tuple[str, str]]) -> List[str]:
     return errors
 
 
-def analyze_file(path: str, max_line: int = 120) -> FileReport:
+def analyze_file(path: str, display_path: str, max_line: int = 120) -> FileReport:
     with open(path, "r", encoding="utf-8") as handle:
         text = handle.read()
 
@@ -81,7 +81,7 @@ def analyze_file(path: str, max_line: int = 120) -> FileReport:
     python_errors = _check_python_blocks(blocks)
 
     return FileReport(
-        path=path,
+        path=display_path,
         words=words_count,
         sentences=sentence_count,
         reading_ease=reading_ease,
@@ -103,6 +103,8 @@ def collect_markdown_files(root: str) -> List[str]:
 
 def audit_folder(root: str) -> List[FileReport]:
     reports = []
-    for path in collect_markdown_files(root):
-        reports.append(analyze_file(path))
+    root_abs = os.path.abspath(root)
+    for path in collect_markdown_files(root_abs):
+        relative = os.path.relpath(path, root_abs)
+        reports.append(analyze_file(path, relative))
     return reports

@@ -40,3 +40,8 @@ Sample files:
 ## Why It Impresses
 This project shows strong pedagogy + engineering discipline. It is useful for
 anyone writing technical lessons, tutorials, or documentation.
+
+## Privacy Notes
+- Reports use relative paths (no absolute machine paths).
+- No credentials or private data are included.
+- Local outputs and environment files are ignored via `.gitignore`.
