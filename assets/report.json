@@ -1,21 +1,23 @@
 [
   {
     "path": "C:\\Users\\user\\Desktop\\Web Scraping & Automation Specialist\\lesson-audit-kit\\examples\\lesson_functions.md",
-    "words": 0,
+    "words": 43,
     "sentences": 3,
-    "reading_ease": 206.835,
+    "reading_ease": 72.2727131782946,
     "long_lines": 0,
     "todos": 0,
     "missing_title": false,
-    "python_errors": []
+    "python_errors": [
+      "Block 2: expected ':' (line 1)"
+    ]
   },
   {
     "path": "C:\\Users\\user\\Desktop\\Web Scraping & Automation Specialist\\lesson-audit-kit\\examples\\lesson_intro.md",
-    "words": 0,
+    "words": 55,
     "sentences": 4,
-    "reading_ease": 206.835,
+    "reading_ease": 51.366022727272735,
     "long_lines": 1,
-    "todos": 0,
+    "todos": 1,
     "missing_title": false,
     "python_errors": []
   }

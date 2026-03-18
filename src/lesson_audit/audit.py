@@ -38,7 +38,7 @@ def _split_sentences(text: str) -> List[str]:
 
 
 def _extract_code_blocks(text: str) -> List[Tuple[str, str]]:
-    pattern = re.compile(r"```(\\w+)?\\n(.*?)```", re.DOTALL)
+    pattern = re.compile(r"```(\w+)?\n(.*?)```", re.DOTALL)
     blocks = []
     for match in pattern.finditer(text):
         lang = (match.group(1) or "").strip().lower()
@@ -63,7 +63,7 @@ def analyze_file(path: str, max_line: int = 120) -> FileReport:
     with open(path, "r", encoding="utf-8") as handle:
         text = handle.read()
 
-    words = re.findall(r"\\b\\w+\\b", text)
+    words = re.findall(r"\b\w+\b", text)
     sentences = _split_sentences(text)
     syllables = sum(_count_syllables(word) for word in words)
 
@@ -74,7 +74,7 @@ def analyze_file(path: str, max_line: int = 120) -> FileReport:
     )
 
     long_lines = sum(1 for line in text.splitlines() if len(line) > max_line)
-    todos = len(re.findall(r"\\bTODO\\b", text, flags=re.IGNORECASE))
+    todos = len(re.findall(r"\bTODO\b", text, flags=re.IGNORECASE))
     missing_title = not text.lstrip().startswith("# ")
 
     blocks = _extract_code_blocks(text)
